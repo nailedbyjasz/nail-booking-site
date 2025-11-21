@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail Appointment Booking</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        padding: 0;
+        background: #f7f7f7;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .checkbox-group label {
+        display: block;
+        font-weight: normal;
+        margin-top: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #ff66aa;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ff3388;
+    }
+
+    .notice {
+        font-size: 14px;
+        background: #fff3cd;
+        padding: 10px;
+        border-left: 4px solid #ffcc00;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Book Your Nail Appointment</h2>
+
+    <p class="notice">
+        After you submit, your appointment must be **approved**.  
+        You will get a confirmation within **24 hours**.
+    </p>
+
+    <form action="https://formspree.io/f/xyzoqlge" method="POST">
+
+        <!-- Name -->
+        <label for="name">Full Name:</label>
+        <input type="text" name="name" required>
+
+        <!-- Phone Number -->
+        <label for="phone">Phone Number:</label>
+        <input type="text" name="phone" required>
+
+        <!-- Email (Required) -->
+        <label for="email">Email (Required for approval):</label>
+        <input type="email" name="email" required>
+
+        <!-- Service Type -->
+        <label for="service">What Do You Want Done?</label>
+        <select name="service" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="Full Set">Full Set</option>
+            <option value="Fill-In">Fill-In</option>
+            <option value="Short Nails">Short Nails</option>
+            <option value="Medium Nails">Medium Nails</option>
+            <option value="Long Nails">Long Nails</option>
+            <option value="XL Nails">XL Nails</option>
+            <option value="Freestyle">Freestyle</option>
+        </select>
+
+        <!-- Add-ons -->
+        <label>Add-On(s):</label>
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="addons" value="Designs"> Designs</label>
+            <label><input type="checkbox" name="addons" value="Charms"> Charms</label>
+            <label><input type="checkbox" name="addons" value="French Tips"> French Tips</label>
+            <label><input type="checkbox" name="addons" value="3D Art"> 3D Art</label>
+            <label><input type="checkbox" name="addons" value="Chrome (+$2)"> Chrome (+$2)</label>
+        </div>
+
+        <!-- Color Options -->
+        <label>Choose Your Color(s):</label>
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="colors" value="Dirty Yellow"> Dirty Yellow</label>
+            <label><input type="checkbox" name="colors" value="Black"> Black</label>
+            <label><input type="checkbox" name="colors" value="White"> White</label>
+            <label><input type="checkbox" name="colors" value="Blue"> Blue</label>
+            <label><input type="checkbox" name="colors" value="Green"> Green</label>
+            <label><input type="checkbox" name="colors" value="Pink"> Pink</label>
+            <label><input type="checkbox" name="colors" value="Purple"> Purple</label>
+        </div>
+
+        <!-- Extra Message -->
+        <label>Anything else you want to say?</label>
+        <textarea name="extra_message" rows="4" placeholder="Extra notes, questions, special requests..."></textarea>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit Appointment</button>
+    </form>
+</div>
+</body>
+</html>
